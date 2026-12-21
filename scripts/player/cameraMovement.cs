@@ -32,9 +32,7 @@ public partial class cameraMovement : Node3D
 		{
 			if (eventKey.Keycode == Key.Escape)
 			{
-				Input.MouseMode = Input.MouseMode == Input.MouseModeEnum.Captured
-					? Input.MouseModeEnum.Visible
-					: Input.MouseModeEnum.Captured;
+				Input.MouseMode = Input.MouseModeEnum.Visible;
 			}
 		}
 	}

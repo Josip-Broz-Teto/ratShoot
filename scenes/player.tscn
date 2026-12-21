@@ -2,12 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bqpxwg7tb1cqu" path="res://scripts/player/cameraMovement.cs" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dqso01kyjw7n1" path="res://scripts/player/playerMovement.cs" id="1_g2els"]
+[ext_resource type="Script" uid="uid://d05k1eqau74t7" path="res://scripts/player/playerShoot.cs" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lrqlo"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_twpsu"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_tpend"]
+radius = 0.2
+
 [node name="Player" type="CharacterBody3D" unique_id=1186985916]
+collision_layer = 2
 script = ExtResource("1_g2els")
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=1478614115]
@@ -18,8 +23,17 @@ mesh = SubResource("CapsuleMesh_twpsu")
 
 [node name="Head" type="Node3D" parent="." unique_id=1683357673 node_paths=PackedStringArray("_cam", "_rootPlayer")]
 script = ExtResource("1_3vyb7")
-_cam = NodePath("Camera")
+_cam = NodePath("SpringArm3D/Camera")
 _rootPlayer = NodePath("..")
 
-[node name="Camera" type="Camera3D" parent="Head" unique_id=318160492]
+[node name="SpringArm3D" type="SpringArm3D" parent="Head" unique_id=46534803]
+shape = SubResource("SphereShape3D_tpend")
+spring_length = 3.0
+
+[node name="Camera" type="Camera3D" parent="Head/SpringArm3D" unique_id=318160492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6207008)
+
+[node name="GunHead" type="Node3D" parent="Head/SpringArm3D/Camera" unique_id=2021277882 node_paths=PackedStringArray("_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.6207008)
+script = ExtResource("3_qhqgy")
+_player = NodePath("../../../../Hitbox")

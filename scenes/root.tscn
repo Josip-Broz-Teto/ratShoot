@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cqptb7redlua5"]
 
 [ext_resource type="PackedScene" uid="uid://dqcdnu5irp3if" path="res://scenes/player.tscn" id="1_j5px3"]
+[ext_resource type="PackedScene" uid="uid://c4a4mu63lpa7i" path="res://scenes/enemies/enemyBounce.tscn" id="1_twpsu"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7up8o"]
 
@@ -8,11 +9,15 @@
 
 [node name="Root" type="Node3D" unique_id=1499334478]
 
+[node name="EnemyBounce" parent="." unique_id=1010162033 instance=ExtResource("1_twpsu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6123343, 1.3204052)
+
 [node name="Player" parent="." unique_id=1186985916 instance=ExtResource("1_j5px3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2436118, 0)
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=825577168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.483221, 1.6273901, 1.9639337)
+collision_mask = 4
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=629757434]
 mesh = SubResource("BoxMesh_7up8o")
