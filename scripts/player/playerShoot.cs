@@ -5,6 +5,8 @@ using Godot.Collections;
 public partial class playerShoot : Camera3D
 {
 	[Export] private CharacterBody3D _player;
+
+	private events _events;
 	public override void _Input(InputEvent @event)
 	{
 		if (@event is InputEventMouseButton mouseButton)
@@ -13,7 +15,18 @@ public partial class playerShoot : Camera3D
 			{
 				if (mouseButton.ButtonIndex == MouseButton.Left)
 				{
-					GD.Print(ShootRaycast(mouseButton));
+
+					var result = ShootRaycast(mouseButton);
+					GD.Print(result);
+					if (result.Count > 0 && result.TryGetValue("collider", out Variant colliderVariant))
+					{
+						GodotObject collider = colliderVariant.AsGodotObject();
+						if (GodotObject.IsInstanceValid(collider))
+						{
+							_events.EmitSignal(events.SignalName.EnemyShot, collider.GetInstanceId()); // eventy to wynalazek szatana aby wkurwiać mnie swojim nie działaniem i nieintuicyjnym designem.
+
+						}
+					}
 				}
 				else if(mouseButton.ButtonIndex == MouseButton.Right)
 				{
@@ -48,4 +61,8 @@ public partial class playerShoot : Camera3D
 		return result;
 	}
 
+	public override void _Ready()
+	{
+		_events = GetNode<events>("/root/Events");
+	}
 }

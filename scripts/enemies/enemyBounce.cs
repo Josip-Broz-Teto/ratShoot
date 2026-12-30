@@ -1,13 +1,14 @@
 using Godot;
 using System;
 
-public partial class enemyBounce : RigidBody3D
+public partial class enemyBounce : enemyBase
 {
 	public override void _Ready()
 	{
 		ContactMonitor = true;
 		BodyEntered += AddForce;
 		MaxContactsReported = 8;
+		_id = GetInstanceId();
 	}
 
 
