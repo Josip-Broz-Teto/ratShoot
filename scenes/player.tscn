@@ -12,7 +12,6 @@
 radius = 0.2
 
 [node name="Player" type="CharacterBody3D" unique_id=1186985916]
-collision_layer = 2
 script = ExtResource("1_g2els")
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=1478614115]
@@ -30,10 +29,7 @@ _rootPlayer = NodePath("..")
 shape = SubResource("SphereShape3D_tpend")
 spring_length = 3.0
 
-[node name="Camera" type="Camera3D" parent="Head/SpringArm3D" unique_id=318160492]
+[node name="Camera" type="Camera3D" parent="Head/SpringArm3D" unique_id=318160492 node_paths=PackedStringArray("_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6207008)
-
-[node name="GunHead" type="Node3D" parent="Head/SpringArm3D/Camera" unique_id=2021277882 node_paths=PackedStringArray("_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.6207008)
 script = ExtResource("3_qhqgy")
-_player = NodePath("../../../../Hitbox")
+_player = NodePath("../../..")
